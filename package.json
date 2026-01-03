@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@sidgaikwad/auth-setup": "^1.0.1",
+    "@sidgaikwad/db-setup": "^1.5.0",
+    "better-auth": "^1.4.10",
     "next": "16.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3"
