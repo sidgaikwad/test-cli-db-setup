@@ -1,28 +1,28 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
-import { auth } from "../lib/auth"
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { auth } from "../../lib/auth";
 
 export function SignUp() {
-  const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [loading, setLoading] = useState(false)
-  const router = useRouter()
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setLoading(true)
+    e.preventDefault();
+    setLoading(true);
 
     try {
-      await auth.signUp.email({ email, password, name })
-      router.push("/dashboard")
+      await auth.signUp.email({ email, password, name });
+      router.push("/dashboard");
     } catch (error) {
-      console.error("Sign up failed:", error)
-      alert("Sign up failed")
+      console.error("Sign up failed:", error);
+      alert("Sign up failed");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
 
@@ -73,5 +73,5 @@ export function SignUp() {
         </button>
       </form>
     </div>
-  )
+  );
 }
